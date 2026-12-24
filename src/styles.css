@@ -69,7 +69,7 @@ body{
 
 img, svg{ max-width: 100%; display:block; }
 
-h1,h2,h3{ font-family: var(--font-sans); font-weight: 700; margin: 0 0 16px; letter-spacing: -0.01em; }
+h1,h2,h3{ font-family: var(--font-sans); font-weight: 600; margin: 0 0 16px; letter-spacing: -0.01em; }
 p{ margin: 0 0 16px; color: var(--text-muted); }
 
 /* Skip link — keyboard-first, visually hidden until focused */
@@ -120,7 +120,7 @@ a:focus-visible, button:focus-visible{
 }
 .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
 .brand-mark{ display:inline-flex; }
-.brand-word{ font-weight:700; font-size:1.15rem; letter-spacing:-0.01em; }
+.brand-word{ font-weight:600; font-size:1.15rem; letter-spacing:-0.01em; }
 .brand-word.small{ font-size:1rem; }
 .header-actions{ display:flex; align-items:center; gap:10px; }
 
@@ -144,20 +144,60 @@ a:focus-visible, button:focus-visible{
 .btn-lg{ padding: 14px 24px; font-size: 1.02rem; }
 
 /* ---------- Hero ---------- */
-.hero{ padding: 96px 0 80px; }
+.hero{ padding: 88px 0 0; overflow: hidden; }
+.hero-split{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,460px); gap: 56px; align-items:center; padding-bottom: 72px; }
 .eyebrow{
   font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em;
   color: var(--brand); font-size: 0.8rem; margin-bottom: 18px;
 }
 .hero h1{
-  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-  max-width: 18ch;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  max-width: 14ch;
   color: var(--text);
 }
-.hero-sub{ max-width: 56ch; font-size: 1.1rem; }
+.hero-sub{ max-width: 48ch; font-size: 1.05rem; }
 .cta-row{ display:flex; flex-wrap:wrap; gap:14px; margin: 28px 0 14px; }
 .cta-row-center{ justify-content:center; }
 .hero-note{ font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ---------- Hero visual: a vault preview built from real app conventions ---------- */
+.hero-visual{ display:flex; justify-content:center; }
+.vault-window{
+  width: 100%; max-width: 420px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: 0 24px 60px -24px rgba(0,0,0,0.6);
+  overflow:hidden;
+}
+.vault-titlebar{
+  display:flex; align-items:center; gap:10px;
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.82rem;
+}
+.vault-dot{ width:8px; height:8px; border-radius:50%; background: var(--brand); flex: none; }
+.vault-title{ color: var(--text); font-weight:500; }
+.vault-status{ margin-left:auto; color: var(--text-muted); }
+.vault-search{
+  margin: 14px 16px 10px; padding: 9px 12px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text-muted); font-size: 0.86rem;
+}
+.vault-list{ list-style:none; margin:0; padding: 4px 8px 12px; }
+.vault-row{
+  display:flex; align-items:center; gap:12px;
+  padding: 10px 8px; border-radius: 8px;
+}
+.vault-row-active{ background: rgba(181,246,2,0.08); border: 1px solid rgba(181,246,2,0.25); }
+.vault-glyph{
+  width: 30px; height:30px; flex:none; border-radius: 7px;
+  display:flex; align-items:center; justify-content:center;
+  background: var(--surface-2); color: var(--text-muted);
+  font-family: var(--font-mono); font-size: 0.85rem; font-weight:500;
+}
+.vault-row-active .vault-glyph{ background: var(--brand); color: var(--brand-ink); }
+.vault-meta{ display:flex; flex-direction:column; min-width:0; flex:1; }
+.vault-name{ color: var(--text); font-size: 0.92rem; }
+.vault-user{ color: var(--text-muted); font-size: 0.8rem; }
+.vault-pass{ font-family: var(--font-mono); color: var(--text-muted); font-size: 0.8rem; letter-spacing: 0.04em; flex:none; }
 
 /* ---------- Features ---------- */
 .features{ padding: 72px 0; background: var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
@@ -168,8 +208,9 @@ a:focus-visible, button:focus-visible{
   padding: 24px;
 }
 .feature-icon{
-  width: 44px; height:44px; border-radius: 10px; background: rgba(181,246,2,0.1);
+  width: 44px; height:44px; border-radius: 10px; background: var(--surface);
   display:flex; align-items:center; justify-content:center; margin-bottom: 16px;
+  color: var(--text-muted);
 }
 .feature-card h3{ font-size: 1.1rem; margin-bottom:8px; color: var(--text); }
 .feature-card p{ margin:0; font-size: 0.95rem; }
@@ -207,9 +248,11 @@ a:focus-visible, button:focus-visible{
    ====================================================== */
 @media (max-width: 720px){
   .wrap{ padding: 0 18px; }
-  .hero{ padding: 56px 0 56px; }
+  .hero{ padding: 56px 0 0; }
+  .hero-split{ grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; }
   .hero h1{ max-width: none; }
   .hero-sub{ max-width: none; }
+  .vault-window{ max-width: 100%; }
   .cta-row{ flex-direction: column; align-items: stretch; }
   .cta-row .btn{ width: 100%; }
   .feature-grid{ grid-template-columns: 1fr; }
