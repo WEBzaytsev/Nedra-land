@@ -1,0 +1,10 @@
+{
+  "name": "nedra-land",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nedra marketing landing page (static site)",
+  "scripts": {
+    "build": "rm -rf dist && mkdir -p dist && cp -r src/* dist/",
+    "serve": "npx --yes http-server dist -p 8080"
+  }
+}
